@@ -10,12 +10,38 @@ Serves the current quarter's priority in `context/priorities/`.
 - Run size: default 15 leads. Market: countries in `send_countries` (`automations/sending.md`) first, since only those get emailed. Other ICP markets only to fill the run.
 
 ## 1. Search
-Use web search only. Never log in to LinkedIn or scrape it; read only public, indexed pages.
+Never log in to LinkedIn or scrape it, and don't get around job boards that block bots. Read only public pages and official APIs.
 
+### 1a. Public job boards first (for hiring signals, no account needed)
+If `context/icp/hot-signals.md` has a hiring signal, start here. Fetch the pages directly; they're public and don't need a login.
+
+1. **Workable job search**: `https://jobs.workable.com/search?query=<role or business type>&location=<country>`.
+   Use countries from `send_countries` only. Build queries from the roles in `hot-signals.md` and the business types in `ideal-client.md`.
+2. **Greenhouse, Lever, Ashby**: find company job pages with web search, then read them.
+   - Search: `site:job-boards.greenhouse.io <business type> <role>`, `site:jobs.lever.co <business type> <role>`, `site:jobs.ashbyhq.com <business type> <role>`. Add a country or city.
+   - Once you know a company's board, its public API gives every open role with dates:
+     - Greenhouse: `https://boards-api.greenhouse.io/v1/boards/<company>/jobs`
+     - Lever: `https://api.lever.co/v0/postings/<company>?mode=json`
+     - Ashby: `https://api.ashbyhq.com/posting-api/job-board/<company>`
+   - Use these to confirm the signal (role, posting date, location) and to spot several roles at once, which is a stronger signal.
+
+Rules for all of them:
+- Skip recruitment agencies and ads "on behalf of a client". The company must be named and fit the ICP.
+- Each result is a candidate only. Open the ad and the company's own site, then verify it in step 2. Use the ad URL as `signal_url`.
+- If a site blocks access, note it in the report and move on. Don't try to get around it.
+
+### 1b. Web search
 Take the signal types, what they look like and the example queries from `context/icp/hot-signals.md`. Swap in each sub-type from `context/icp/ideal-client.md` and each target market.
-Good sources: company careers pages, public job boards (Workable job search often works where others block bots), public LinkedIn posts that are indexed, news, directories.
+Other good sources: public LinkedIn posts that are indexed, news, directories, company careers pages.
 
 Prefer signals from the last 30 days. Older than 90 days: drop.
+
+### 1c. Adzuna (optional)
+Only if `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` are set in the environment (free key at developer.adzuna.com; exit code 2 means they're not set: skip silently).
+```
+python automations/lead-listing/adzuna_search.py --country gb --what "<business type>" --what-or "<roles from hot-signals.md>" --max-days 30
+```
+Run per country in `send_countries` (Adzuna codes: gb, au, nz, us, ca, ...), about 10 calls per run. Same rules as 1a.
 
 ## 2. Verify each lead
 Keep a lead only if all are true:

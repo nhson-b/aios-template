@@ -8,7 +8,9 @@ Claude uses the `lead-listing` skill in `.claude/skills/`, which follows `PLAYBO
 
 ## Files
 - `PLAYBOOK.md` — search queries, verification rules, output format
+- `adzuna_search.py` — optional: searches Adzuna job ads once a key is set. Python 3.12, standard library only.
 - `add_leads.py` — appends leads to the CSV, dedupes by domain. Python 3.12, standard library only.
 
 ## Needs
-No API keys. Uses Claude's web search.
+- Claude's web search and page reading. Job sources: Workable, Greenhouse, Lever, Ashby (public, no account).
+- Optional: env vars `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` (free at developer.adzuna.com), set in the cloud environment's settings, never in the repo.

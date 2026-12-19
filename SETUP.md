@@ -24,6 +24,7 @@ The `onboarding` skill walks through this. Tick each item when done.
 - [ ] Push this repo to a private GitHub repo.
 - [ ] Install the Claude GitHub app on it so cloud sessions can read and push.
 - [ ] Create a cloud environment with web access (job sites and company websites need it) and add this repo to it.
+- [ ] Optional: free Adzuna API key as env vars `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` in that environment, for more job-ad leads.
 
 ## 4. Scheduled tasks
 - [ ] Follow-ups: daily, before the lead task, so follow-ups get the daily cap first.
