@@ -48,7 +48,7 @@ Leave `status: off`. Switch it to `on` only when the owner says so and every nee
 
 ## 7. Accounts and schedule (SETUP.md)
 Walk through `SETUP.md` sections 2 to 4, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
-If this session has the scheduled-task tools, offer to create the two tasks (follow-ups daily, then leads and first emails on weekdays, timed for the prospects' morning). Remind them to set the repo, the cloud environment and the sending Gmail connector on each task, and suggest Sonnet.
+If this session has the scheduled-task tools, offer to create the two tasks (follow-ups daily, then leads and first emails on weekdays at least 1 hour later, both in the prospects' morning; avoid exact :00 and :30 minutes) and fill the Schedule table in `automations/README.md`. Remind them to set the repo, the cloud environment and the sending Gmail connector on each task, and suggest Sonnet.
 Test with "Run now" on follow-ups first, then the lead task, and read both reports.
 
 ## 8. Finish

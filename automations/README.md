@@ -7,4 +7,13 @@ The business's own automated processes. One subfolder per process, each with its
 - `follow-up-sequence/` — check replies, send follow-ups
 - `sending.md` — the on/off switch and limits for all sending
 
+## Schedule (Claude cloud scheduled tasks)
+| Task | When (your time zone) | Prospects' time | What |
+|---|---|---|---|
+| follow-ups | {{daily, e.g. 14:31}} | {{morning}} | replies check, due follow-ups |
+| leads and first emails | {{weekdays, 1 hour after follow-ups}} | {{morning}} | lead-listing, then cold-email-outbound |
+
+- Follow-ups run first so they get the daily cap before new emails.
+- Keep at least 1 hour between the two, so they never run at the same time (both count today's sends and push to the repo).
+
 Keep secrets in a `.env` file, never in this folder's code or docs.

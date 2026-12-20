@@ -28,7 +28,8 @@ The `onboarding` skill walks through this. Tick each item when done.
 
 ## 4. Scheduled tasks
 - [ ] Follow-ups: daily, before the lead task, so follow-ups get the daily cap first.
-- [ ] Leads and first emails: weekdays, timed for your prospects' morning.
+- [ ] Leads and first emails: weekdays, timed for your prospects' morning, at least 1 hour after follow-ups so the two never run at once.
+- [ ] Write both times in the Schedule table in `automations/README.md`.
 - [ ] On each task: repo set, cloud environment set, the sending Gmail connector added (only that one).
 - [ ] Model: Sonnet is enough and uses less of your plan's limits.
 - [ ] Test: "Run now" on follow-ups first (safe while the pipeline is empty), then the lead task.
