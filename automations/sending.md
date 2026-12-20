@@ -10,13 +10,24 @@ sender_name:
 postal_address:
 send_countries:
 opt_out_line: Not relevant? Reply "unsubscribe" and I won't email again.
-daily_cap_total: 2
-daily_cap_new: 2
-daily_cap_followups: 2
+warmup_start: 
+daily_cap_total: today's step in the Ramp table below
+daily_cap_new: up to daily_cap_total
+daily_cap_followups: up to daily_cap_total
 
-## Warm-up
-Keep `daily_cap_total` at 2 while a new sending account warms up.
-Raise it slowly (for example +2 a week) only while bounces stay under 2% and nothing lands in spam. Long-term target: 10 new a day.
+## Ramp
+Each run works out today's cap from `warmup_start`:
+
+| Step | Days since `warmup_start` | daily_cap_total |
+|---|---|---|
+| 1 | 0 to 13 | 2 |
+| 2 | 14 to 20 | 5 |
+| 3 | 21 and later | 10 |
+
+On the first day of a new step, check before sending: search the sending account for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings.
+- Bounces under 2% of the last 7 days' sends and no warning: use the new step.
+- Otherwise: stay on the previous step's cap, and say so in the report. Recheck the next day.
+- 10 a day is the ceiling per account. More volume means more accounts, each with its own `warmup_start`.
 
 ## Field notes
 - `from_account`: the address the Gmail connector sends from. Use a dedicated sending account, never the user's personal Gmail, so a ban can't hit it.
@@ -25,7 +36,8 @@ Raise it slowly (for example +2 a week) only while bounces stay under 2% and not
 - `postal_address`: a real postal address where the business gets mail. CAN-SPAM (US) and CASL (Canada) require it in every commercial email. A PO box or a paid virtual mailbox works. Never a home address the user hasn't approved.
 - `send_countries`: the only countries emailed. If `postal_address` is empty, list only countries that don't require one. Leads in any other country get status `hold` (not sent, not dropped) until they can be sent.
 - `opt_out_line`: goes at the bottom of every email, plain text.
-- `daily_cap_total`: the most emails sent per day across all runs. Count today's sends (`last_contacted` = today in `data/pipeline/leads.csv`) before sending. Follow-ups go first, new emails fill what's left.
+- `warmup_start`: the day the sending account started sending. Set it once, when the account starts.
+- `daily_cap_total`: the most emails sent per day across all runs, from the Ramp table. Count today's sends (`last_contacted` = today in `data/pipeline/leads.csv`) before sending. Follow-ups go first, new emails fill what's left.
 - `daily_cap_new` / `daily_cap_followups`: per-type limits inside the total.
 
 ## Rules every send follows

@@ -16,7 +16,7 @@ From the cold-email skill, "Before You Send":
 Sending is gated by `automations/sending.md`: until its `status` is `on` and every field is filled, the automation only drafts.
 
 ## 1. Pick leads
-Daily target: as many first-email drafts as `daily_cap_new` in `automations/sending.md` (warm-up: 2). Long-term goal: 10 a day.
+Daily target: as many first-email drafts as `daily_cap_new` in `automations/sending.md` (follows its Ramp: 2, then 5, then 10). Long-term goal: 10 a day.
 From `data/pipeline/leads.csv`: `status` = `new`, `score` = `hot` or `warm`, and a `contact_email` with an `email_source`.
 Leads with no email: list them in the report as "needs contact" and leave them `new`.
 
