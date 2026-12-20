@@ -20,7 +20,7 @@ The `onboarding` skill walks through this, then hands over to the `email-outboun
 - [ ] Connect Google Calendar for the calendar calls go in, so interested leads get booked.
 - [ ] Postal address for the email footer. CAN-SPAM (US) and CASL (Canada) require one. A PO box or virtual mailbox works.
   No address? email-outbound setup limits `send_countries` to markets that don't need one (not legal advice).
-- [ ] `outbound/sending.md` filled in by email-outbound setup. It warms up at 2 a day, then 5, then 10. Set `status: on` when ready.
+- [ ] `outbound/sending.md` filled in by email-outbound setup. It warms up at 2 a day, then 5, then 10. `status` is on by default: sending starts once every field is filled.
 
 ## 3. Repo and cloud (you do this)
 - [ ] Push this repo to a private GitHub repo (it will hold leads).

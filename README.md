@@ -22,7 +22,7 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 | `.claude/skills/` | onboarding, email-outbound and leads-onboarding (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
 
 ## Safety defaults
-- Sending is **off** until `outbound/sending.md` is filled in and switched on.
+- Sending is **on** by default, but nothing goes out until `outbound/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.
 - Send from a dedicated mailbox, never your personal one. It warms up at 2 a day, then 5, then 10.
-- Replies to prospects are drafted, never sent automatically.
+- Replies to interested leads and call bookings go out on their own (`reply_mode: send` in `leads/profile.md`). Pricing, complaints and anything unusual stay drafts. Set `reply_mode: draft` to check every reply first.
 - No secrets in the repo. `.env` files are git-ignored.
