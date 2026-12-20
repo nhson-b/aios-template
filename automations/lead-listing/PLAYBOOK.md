@@ -7,7 +7,12 @@ Serves the current quarter's priority in `context/priorities/`.
 - ICP: `context/icp/ideal-client.md`
 - Hot signals: `context/icp/hot-signals.md`
 - Company size and markets: from `ideal-client.md`.
-- Run size: default 30 leads per run. Market: countries in `send_countries` (`automations/sending.md`) first, since only those get emailed. Other ICP markets only to fill the run.
+- Run size: top up, don't stockpile. Hot signals go stale in weeks, so find only what sending can use.
+  - Count ready leads in `data/pipeline/leads.csv`: status `new` or `drafted`, score `hot` or `warm`, a `contact_email`, country in `send_countries`.
+  - Target: 2 days of sending, so 2 x today's cap from `automations/sending.md` (Ramp). Find enough to reach it, at most 20 per run.
+  - Already at the target: skip the search and say so in the report.
+  - Run by hand with no target given: 10.
+- Market: countries in `send_countries` (`automations/sending.md`) first, since only those get emailed. Other ICP markets only to fill the run.
 
 ## 1. Search
 Never log in to LinkedIn or scrape it, and don't get around job boards that block bots. Read only public pages and official APIs.
