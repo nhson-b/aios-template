@@ -18,7 +18,7 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
 
 - `context/` — the business, the offer, the ideal client, and the priorities
 - `outbound/` — the outbound pipeline, created by `email-outbound` setup: `profile.md` (hot signals, voice), `sending.md` (sending switch, mailbox, warm-up, schedule), `leads.csv`, `campaigns/`
-- `leads/` — interested leads from first reply to booked call (`pipeline.csv`), created by `leads-onboarding` setup
+- `leads/` — leads-onboarding settings and reply drafts. Interested leads stay in `outbound/leads.csv`, the same table as outbound
 - `data/` — raw sources of truth: `calls/`
 - `automations/` — other automated processes, one subfolder each (outbound runs from the `email-outbound` skill)
 

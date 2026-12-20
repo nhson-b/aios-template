@@ -16,7 +16,7 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 | `CLAUDE.md` | How Claude works with you. Voice, rules, map of the repo |
 | `context/` | Business, offer, ideal client, quarterly priorities |
 | `outbound/` | Created at setup: hot signals, sending settings, `leads.csv`, one folder per campaign |
-| `leads/` | Created at setup: interested leads from first reply to booked call (`pipeline.csv`) |
+| `leads/` | Created at setup: leads-onboarding settings and reply drafts (leads stay in `outbound/leads.csv`) |
 | `data/` | Call notes and other raw sources |
 | `automations/` | Room for your other automated processes |
 | `.claude/skills/` | onboarding, email-outbound and leads-onboarding (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
