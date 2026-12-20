@@ -12,8 +12,9 @@ The `onboarding` skill walks through this, then hands over to the `email-outboun
 - [ ] `outbound/profile.md`: hot signals (email-outbound setup)
 
 ## 2. Sending mailbox (you do this)
+- [ ] Pick how to send (email-outbound setup asks): a free Gmail (no domain needed), or a mailbox on your own secondary domain.
 - [ ] A dedicated mailbox for cold email. Never your personal one: a ban could hit it.
-  Best: Google Workspace on a secondary domain with SPF, DKIM and DMARC. Cheapest: a new free Gmail.
+  Own domain: Google Workspace with SPF, DKIM and DMARC, checked by the skill before sending. No domain: a new free Gmail.
 - [ ] Connect it in claude.ai as a Gmail connector (Settings > Connectors). Note which connector is which account.
 - [ ] Postal address for the email footer. CAN-SPAM (US) and CASL (Canada) require one. A PO box or virtual mailbox works.
   No address? email-outbound setup limits `send_countries` to markets that don't need one (not legal advice).
