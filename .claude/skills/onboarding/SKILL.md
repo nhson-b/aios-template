@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: First-run setup of this AIOS. Interview the owner about their business, fill context/, CLAUDE.md and .claude/product-marketing.md, then hand over to the leads-generation skill's setup (hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
+description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the leads-generation skill's setup (hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
 ---
 
 # Onboarding
@@ -18,7 +18,6 @@ Find what's left with: `grep -rn "{{" --include=*.md . | grep -v .claude/skills/
 ## 1. Business and offer
 Ask: business name, what you do and for whom (one line), how a client goes from first contact to result, price or range, any real results or case studies.
 Write: `context/business/overview.md`, `context/offer/core-offer.md`, and `{{AGENCY_NAME}}` in `CLAUDE.md`.
-Set `{{PROOF}}` and `{{B2B_OR_B2C}}` in `.claude/product-marketing.md`.
 
 ## 2. Ideal client
 Ask: type of business you sell to (with sub-types), company size, target countries, who decides to buy.

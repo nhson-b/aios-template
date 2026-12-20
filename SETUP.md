@@ -8,7 +8,6 @@ The `onboarding` skill walks through this, then hands over to the `leads-generat
 - [ ] `context/icp/ideal-client.md`: who you target, company size, markets
 - [ ] `context/priorities/Q<n>-<YYYY>.md`: this quarter's goal
 - [ ] `CLAUDE.md`: agency name and voice
-- [ ] `.claude/product-marketing.md`: proof you can honestly claim (or "none yet")
 - [ ] `leads/profile.md`: hot signals, reply mode, calendar and call settings (leads-generation setup)
 
 

@@ -8,10 +8,8 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
 
 - `onboarding` — first-run interview: fills `context/` and this file, then hands over to `leads-generation` setup
 - `leads-generation` — signal to booked call: finds leads with hot signals, sends cold emails and follow-ups, replies to every yes, asks when they're free, books the call in Google Calendar, scheduled runs (from [sAI-skills](https://github.com/nhson-b/sAI-skills))
-- `prospecting` — deeper prospect qualifying and scoring advice (from marketingskills, MIT)
-- `cold-email` — deeper copy, deliverability and reply-handling advice (from marketingskills, MIT)
 
-`prospecting` and `cold-email` read `.claude/product-marketing.md` for shared context.
+`leads-generation` has the cold-email and prospecting guides built in (from marketingskills, MIT).
 
 ## Where things live
 

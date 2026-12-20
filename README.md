@@ -18,7 +18,7 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 | `leads/` | Created at setup: profile (signals, voice, replies, calls), sending settings, `leads.csv` (one table, signal to booked call), campaigns, reply drafts |
 | `data/` | Call notes and other raw sources |
 | `automations/` | Room for your other automated processes |
-| `.claude/skills/` | onboarding, leads-generation (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
+| `.claude/skills/` | onboarding, and leads-generation from [sAI-skills](https://github.com/nhson-b/sAI-skills) (with the cold-email and prospecting guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) built in, MIT) |
 
 ## Safety defaults
 - Sending is **on** by default, but nothing goes out until `leads/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.
