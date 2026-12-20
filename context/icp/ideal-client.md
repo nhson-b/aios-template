@@ -13,4 +13,4 @@
 ## Decision maker
 {{e.g. founder, CEO, managing director}}
 
-See `hot-signals.md` for what makes a lead worth contacting now.
+Hot signals (what makes a lead worth contacting now) live in `outbound/profile.md`, set up by the `email-outbound` skill.

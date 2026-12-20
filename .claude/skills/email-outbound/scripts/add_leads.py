@@ -1,12 +1,12 @@
-"""Add leads to the pipeline CSV, skipping duplicates.
+"""Add leads to outbound/leads.csv, skipping duplicates.
 
-Usage:
-    python automations/lead-listing/add_leads.py leads.json
-    python automations/lead-listing/add_leads.py leads.json --csv path/to/leads.csv
+Usage (from the project root):
+    python .claude/skills/email-outbound/scripts/add_leads.py leads.json
+    python .claude/skills/email-outbound/scripts/add_leads.py leads.json --dir path/to/outbound
 
 Input: a JSON array of lead objects. Required keys: score, company, website,
-signal_type, signal, signal_url. Other keys are optional (see FIELDS).
-Duplicates are matched by website domain, against the CSV and within the input.
+signal_type, signal, signal_url. signal_type must be a slug from the Hot signals
+section of outbound/profile.md. Duplicates are matched by website domain.
 """
 
 import argparse
@@ -18,8 +18,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CSV = ROOT / "data" / "pipeline" / "leads.csv"
+DEFAULT_DIR = Path("outbound")
 
 FIELDS = [
     "date_found",
@@ -47,14 +46,13 @@ FIELDS = [
     "notes",
 ]
 REQUIRED = ["score", "company", "website", "signal_type", "signal", "signal_url"]
-SIGNALS_FILE = ROOT / "context" / "icp" / "hot-signals.md"
-
-
-def load_signal_types(path: Path = SIGNALS_FILE) -> set[str]:
-    """Slugs from lines like "- `hiring`: ..." in hot-signals.md."""
+def load_signal_types(path: Path) -> set[str]:
+    """Slugs from lines like "- `hiring`: ..." in the Hot signals section of profile.md."""
     if not path.exists():
         return set()
-    text = path.read_text(encoding="utf-8").split("Examples from an agency setup")[0]
+    text = path.read_text(encoding="utf-8")
+    if "## Hot signals" in text:
+        text = text.split("## Hot signals", 1)[1].split("\n## ", 1)[0]
     return {m for m in re.findall(r"^- `([a-z0-9_]+)`", text, re.M)}
 
 
@@ -80,18 +78,19 @@ def load_existing(csv_path: Path) -> set[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("input", help="JSON file with a list of leads")
-    parser.add_argument("--csv", default=str(DEFAULT_CSV), help="pipeline CSV path")
+    parser.add_argument("--dir", default=str(DEFAULT_DIR), help="outbound folder (holds leads.csv and profile.md)")
     args = parser.parse_args()
 
-    csv_path = Path(args.csv)
+    out_dir = Path(args.dir)
+    csv_path = out_dir / "leads.csv"
     leads = json.loads(Path(args.input).read_text(encoding="utf-8"))
     if not isinstance(leads, list):
         print("Input must be a JSON array of leads.", file=sys.stderr)
         return 1
 
-    signal_types = load_signal_types()
+    signal_types = load_signal_types(out_dir / "profile.md")
     if not signal_types:
-        print("No signal types found in context/icp/hot-signals.md. Run onboarding first.", file=sys.stderr)
+        print("No signal slugs in the Hot signals section of profile.md. Run setup first.", file=sys.stderr)
         return 1
 
     seen = load_existing(csv_path)

@@ -7,20 +7,21 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 
 ## Get started
 1. Create your own private repo from this template (GitHub: "Use this template").
-2. Open it in Claude Code and say **"set me up"**. The `onboarding` skill interviews you, fills `context/`, `CLAUDE.md` and `automations/sending.md`, then walks you through `SETUP.md`.
-3. Finish the account steps in `SETUP.md` (sending mailbox, Gmail connector, cloud environment, scheduled tasks).
+2. Open it in Claude Code and say **"set me up"**. The `onboarding` skill interviews you and fills `context/` and `CLAUDE.md`. Then the `email-outbound` skill sets up outbound: hot signals, sending mailbox, and the scheduled tasks.
+3. Finish the account steps in `SETUP.md` (sending mailbox, Gmail connector, private repo, cloud environment).
 
 ## What's inside
 | Path | What |
 |---|---|
 | `CLAUDE.md` | How Claude works with you. Voice, rules, map of the repo |
-| `context/` | Business, offer, ideal client, hot signals, quarterly priorities |
-| `data/pipeline/` | `leads.csv` and one folder per email campaign |
-| `automations/` | lead-listing, cold-email-outbound, follow-up-sequence, and the `sending.md` switch |
-| `.claude/skills/` | onboarding, lead-listing, plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
+| `context/` | Business, offer, ideal client, quarterly priorities |
+| `outbound/` | Created at setup: hot signals, sending settings, `leads.csv`, one folder per campaign |
+| `data/` | Call notes and other raw sources |
+| `automations/` | Room for your other automated processes |
+| `.claude/skills/` | onboarding, email-outbound (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
 
 ## Safety defaults
-- Sending is **off** until `automations/sending.md` is filled in and switched on.
-- Send from a dedicated mailbox, never your personal one. Start at 2 emails a day.
+- Sending is **off** until `outbound/sending.md` is filled in and switched on.
+- Send from a dedicated mailbox, never your personal one. It warms up at 2 a day, then 5, then 10.
 - Replies to prospects are drafted, never sent automatically.
 - No secrets in the repo. `.env` files are git-ignored.
