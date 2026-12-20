@@ -1,7 +1,7 @@
 # AIOS template
 
 An AI Operating System for a small agency or B2B service business, run by Claude Code.
-It holds your business context, finds leads with hot buying signals, writes and sends cold emails, and runs follow-ups. Locally or on a schedule in Claude's cloud.
+It holds your business context, finds leads with hot buying signals, writes and sends cold emails, runs follow-ups, and takes interested leads to a call booked in your calendar. Locally or on a schedule in Claude's cloud.
 
 Everything is built. What's missing is you: the interview, your accounts, and your schedule.
 
@@ -16,10 +16,10 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 | `CLAUDE.md` | How Claude works with you. Voice, rules, map of the repo |
 | `context/` | Business, offer, ideal client, quarterly priorities |
 | `outbound/` | Created at setup: hot signals, sending settings, `leads.csv`, one folder per campaign |
-| `clients/` | Created at setup: inbound leads (`inbound.csv`) and one onboarding folder per signed client |
+| `leads/` | Created at setup: interested leads from first reply to booked call (`pipeline.csv`) |
 | `data/` | Call notes and other raw sources |
 | `automations/` | Room for your other automated processes |
-| `.claude/skills/` | onboarding, email-outbound and client-onboarding (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
+| `.claude/skills/` | onboarding, email-outbound and leads-onboarding (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
 
 ## Safety defaults
 - Sending is **off** until `outbound/sending.md` is filled in and switched on.
