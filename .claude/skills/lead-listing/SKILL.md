@@ -8,7 +8,7 @@ description: Find new hot leads (ideal clients from context/icp showing hot sign
 Follow `automations/lead-listing/PLAYBOOK.md` step by step. Short version:
 
 1. Read `context/icp/ideal-client.md` and `context/icp/hot-signals.md`.
-2. Ask nothing unless the user gave no target; default to 15 leads, in the markets from `context/icp/ideal-client.md` (sendable `send_countries` first).
+2. Ask nothing unless the user gave no target; default to 30 leads, in the markets from `context/icp/ideal-client.md` (sendable `send_countries` first).
 3. Search the web for hot signals (queries and rules in the PLAYBOOK).
 4. Verify each lead: real business that fits the ICP, signal is real and recent, website works.
 5. Write the leads as a JSON array to a scratch file, then run:

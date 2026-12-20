@@ -7,7 +7,7 @@ Serves the current quarter's priority in `context/priorities/`.
 - ICP: `context/icp/ideal-client.md`
 - Hot signals: `context/icp/hot-signals.md`
 - Company size and markets: from `ideal-client.md`.
-- Run size: default 15 leads. Market: countries in `send_countries` (`automations/sending.md`) first, since only those get emailed. Other ICP markets only to fill the run.
+- Run size: default 30 leads per run. Market: countries in `send_countries` (`automations/sending.md`) first, since only those get emailed. Other ICP markets only to fill the run.
 
 ## 1. Search
 Never log in to LinkedIn or scrape it, and don't get around job boards that block bots. Read only public pages and official APIs.
