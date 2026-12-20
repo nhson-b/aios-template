@@ -7,7 +7,7 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 
 ## Get started
 1. Create your own private repo from this template (GitHub: "Use this template").
-2. Open it in Claude Code and say **"set me up"**. The `onboarding` skill interviews you and fills `context/` and `CLAUDE.md`. Then the `email-outbound` skill sets up outbound: hot signals, sending mailbox, and the scheduled tasks.
+2. Open it in Claude Code and say **"set me up"**. The `onboarding` skill interviews you and fills `context/` and `CLAUDE.md`. Then the `leads-generation` skill sets up lead generation: hot signals, sending mailbox, interested-lead replies, Google Calendar and the scheduled tasks.
 3. Finish the account steps in `SETUP.md` (sending mailbox, Gmail connector, private repo, cloud environment).
 
 ## What's inside
@@ -15,14 +15,13 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 |---|---|
 | `CLAUDE.md` | How Claude works with you. Voice, rules, map of the repo |
 | `context/` | Business, offer, ideal client, quarterly priorities |
-| `outbound/` | Created at setup: hot signals, sending settings, `leads.csv`, one folder per campaign |
-| `leads/` | Created at setup: leads-onboarding settings and reply drafts (leads stay in `outbound/leads.csv`) |
+| `leads/` | Created at setup: profile (signals, voice, replies, calls), sending settings, `leads.csv` (one table, signal to booked call), campaigns, reply drafts |
 | `data/` | Call notes and other raw sources |
 | `automations/` | Room for your other automated processes |
-| `.claude/skills/` | onboarding, email-outbound and leads-onboarding (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
+| `.claude/skills/` | onboarding, leads-generation (from [sAI-skills](https://github.com/nhson-b/sAI-skills)), plus prospecting and cold-email from [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) |
 
 ## Safety defaults
-- Sending is **on** by default, but nothing goes out until `outbound/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.
+- Sending is **on** by default, but nothing goes out until `leads/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.
 - Send from a dedicated mailbox, never your personal one. It warms up at 2 a day, then 5, then 10.
 - Replies to interested leads and call bookings go out on their own (`reply_mode: send` in `leads/profile.md`). Pricing, complaints and anything unusual stay drafts. Set `reply_mode: draft` to check every reply first.
 - No secrets in the repo. `.env` files are git-ignored.

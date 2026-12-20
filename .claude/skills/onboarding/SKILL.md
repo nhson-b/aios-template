@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: First-run setup of this AIOS. Interview the owner about their business, fill context/, CLAUDE.md and .claude/product-marketing.md, then hand over to the email-outbound skill's setup (hot signals, sending mailbox, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
+description: First-run setup of this AIOS. Interview the owner about their business, fill context/, CLAUDE.md and .claude/product-marketing.md, then hand over to the leads-generation skill's setup (hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
 ---
 
 # Onboarding
@@ -32,19 +32,14 @@ Write: `context/priorities/Q<n>-<YYYY>.md` for the current quarter (dates in the
 Ask: how should Claude write and talk to you? Offer a default: "Casual but professional. Short sentences. No em dashes. Bullet points over paragraphs."
 Write: `{{VOICE}}` in `CLAUDE.md`.
 
-## 5. Outbound (email-outbound skill)
-Run the `email-outbound` skill's setup (`.claude/skills/email-outbound/references/setup.md`).
-- It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, and the schedule.
-- It ends with the scheduled-task question and creates the two tasks if the owner says yes.
+## 5. Lead generation (leads-generation skill)
+Run the `leads-generation` skill's setup (`.claude/skills/leads-generation/references/setup.md`).
+- It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, interested-lead replies, Google Calendar, and the schedule.
+- It ends with the scheduled-task question and sets up the three tasks if the owner says yes.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
 
-## 6. Interested leads to booked calls (leads-onboarding skill)
-Run the `leads-onboarding` skill's setup (`.claude/skills/leads-onboarding/references/setup.md`). It takes every positive reply from email-outbound (and any inbound inquiries) to a call booked in Google Calendar.
-- It reuses `context/` and `outbound/`, and asks only what's new: inquiry inbox (if any), reply mode, calendar and call settings, and its own scheduled task.
-- Its scheduled check runs after the outbound follow-up task, so today's positive replies get answered today.
-
-## 7. Finish
+## 6. Finish
 - Confirm no `{{` is left (outside `.claude/skills/`).
 - Remove the "Not set up yet" line from `CLAUDE.md`.
 - Commit: "Onboarding: business context and outbound setup".
-- Report: what's set, what's still waiting on the owner (from SETUP.md), and the first scheduled run time (from `outbound/sending.md`).
+- Report: what's set, what's still waiting on the owner (from SETUP.md), and the first scheduled run time (from `leads/sending.md`).
