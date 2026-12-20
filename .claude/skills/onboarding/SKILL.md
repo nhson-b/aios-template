@@ -38,7 +38,10 @@ Run the `email-outbound` skill's setup (`.claude/skills/email-outbound/reference
 - It ends with the scheduled-task question and creates the two tasks if the owner says yes.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
 
-## 6. Finish
+## 6. Inbound and new clients (client-onboarding skill, optional)
+Ask: "Do you also want help answering inbound inquiries and onboarding new clients?" If yes, run the `client-onboarding` skill's setup (`.claude/skills/client-onboarding/references/setup.md`). It reuses `context/` and asks only what's new: where inquiries arrive, reply mode, booking link, onboarding steps per service, and its own scheduled tasks.
+
+## 7. Finish
 - Confirm no `{{` is left (outside `.claude/skills/`).
 - Remove the "Not set up yet" line from `CLAUDE.md`.
 - Commit: "Onboarding: business context and outbound setup".

@@ -8,6 +8,7 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
 
 - `onboarding` — first-run interview: fills `context/` and this file, then hands over to `email-outbound` setup
 - `email-outbound` — outbound end to end: find leads with hot signals, write and send first emails, follow-ups, stop on reply, scheduled runs (from [sAI-skills](https://github.com/nhson-b/sAI-skills))
+- `client-onboarding` — inbound leads to onboarded clients: fast replies, qualifying, booking calls, follow-ups, onboarding pack, tracking (from [sAI-skills](https://github.com/nhson-b/sAI-skills))
 - `prospecting` — deeper prospect qualifying and scoring advice (from marketingskills, MIT)
 - `cold-email` — deeper copy, deliverability and reply-handling advice (from marketingskills, MIT)
 
@@ -17,6 +18,7 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
 
 - `context/` — the business, the offer, the ideal client, and the priorities
 - `outbound/` — the outbound pipeline, created by `email-outbound` setup: `profile.md` (hot signals, voice), `sending.md` (sending switch, mailbox, warm-up, schedule), `leads.csv`, `campaigns/`
+- `clients/` — inbound leads and one folder per signed client, created by `client-onboarding` setup
 - `data/` — raw sources of truth: `calls/`
 - `automations/` — other automated processes, one subfolder each (outbound runs from the `email-outbound` skill)
 
