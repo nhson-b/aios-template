@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the leads-generation skill's setup (hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
+description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the email-leads-generation skill's setup (hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
 ---
 
 # Onboarding
@@ -31,8 +31,8 @@ Write: `context/priorities/Q<n>-<YYYY>.md` for the current quarter (dates in the
 Ask: how should Claude write and talk to you? Offer a default: "Casual but professional. Short sentences. No em dashes. Bullet points over paragraphs."
 Write: `{{VOICE}}` in `CLAUDE.md`.
 
-## 5. Lead generation (leads-generation skill)
-Run the `leads-generation` skill's setup (`.claude/skills/leads-generation/references/setup.md`).
+## 5. Lead generation (email-leads-generation skill)
+Run the `email-leads-generation` skill's setup (`.claude/skills/email-leads-generation/references/setup.md`).
 - It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, interested-lead replies, Google Calendar, and the schedule.
 - It ends with the scheduled-task question and sets up the three tasks if the owner says yes.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.

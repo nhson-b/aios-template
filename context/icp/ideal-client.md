@@ -13,4 +13,4 @@
 ## Decision maker
 {{e.g. founder, CEO, managing director}}
 
-Hot signals (what makes a lead worth contacting now) live in `leads/profile.md`, set up by the `leads-generation` skill.
+Hot signals (what makes a lead worth contacting now) live in `leads/profile.md`, set up by the `email-leads-generation` skill.
