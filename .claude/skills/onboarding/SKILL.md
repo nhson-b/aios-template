@@ -34,7 +34,7 @@ Write: `{{VOICE}}` in `CLAUDE.md`.
 ## 5. Lead generation (email-leads-generation skill)
 Run the `email-leads-generation` skill's setup (`.claude/skills/email-leads-generation/references/setup.md`).
 - It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, interested-lead replies, Google Calendar, and the schedule.
-- It ends with the scheduled-task question and sets up the three tasks if the owner says yes.
+- It ends with the scheduled-task question and sets up the four tasks if the owner says yes.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
 
 ## 6. Finish

@@ -27,7 +27,7 @@ The `onboarding` skill walks through this, then hands over to the `email-leads-g
 - [ ] Create a cloud environment with web access (job sites and company websites need it) and add this repo to it.
 
 ## 4. Scheduled tasks (email-leads-generation setup does this)
-- [ ] Setup asks "Do you want this to run on its own every day?" Yes creates two tasks: follow-ups daily, then leads (100 a day by default) and first emails daily at least 3 hours later, both in your prospects' morning.
+- [ ] Setup asks "Do you want this to run on its own every day?" Yes creates the tasks: find leads daily (100 a day by default, sends nothing), follow-ups daily, then first emails daily at least 3 hours later on the warm-up ramp, in your prospects' morning.
 - [ ] Interested leads: daily, 1 hour after follow-ups (or every 1 to 2 hours). Connectors: the sending mailbox, the inquiry inbox if any, and Google Calendar.
 - [ ] On each outbound task: repo set, cloud environment set, only the sending Gmail connector added.
 - [ ] Model: Sonnet is enough and uses less of your plan's limits.
