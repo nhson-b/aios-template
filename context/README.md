@@ -2,7 +2,7 @@
 
 Business knowledge Claude reads before working. Keep each file short and current. Filled in by the `onboarding` skill.
 
-- `business/` — what the business is
+- `business/` — what the business is, plus `workflow-map.*` from the `business-audit` skill (how the business runs, AI vs human, bottlenecks)
 - `offer/` — what we sell and how we deliver it
 - `icp/` — who we target
 - `priorities/` — one file per quarter (`Q1-2027.md`, ...); the current quarter's file is the active one
