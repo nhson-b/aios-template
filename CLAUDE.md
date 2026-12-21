@@ -18,7 +18,6 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
 - `context/` — the business, the offer, the ideal client, and the priorities
 - `leads/` — lead generation, created by `email-leads-generation` setup: `profile.md` (signals, voice, replies, calls), `sending.md` (switch, mailbox, warm-up, schedule), `leads.csv` (one table), `campaigns/`, `drafts/`
 - `data/` — raw sources of truth: `calls/`
-- `automations/` — other automated processes, one subfolder each (lead generation runs from the `email-leads-generation` skill)
 
 ## Voice
 
