@@ -18,7 +18,7 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 | `leads/` | Created at setup: profile (signals, voice, replies, calls), sending settings, `leads.csv` (one table, signal to booked call), campaigns, reply drafts |
 | `inbound/` | Only if you turn on inbound leads: profile, switch, one leads table |
 | `data/` | Call notes and other raw sources, plus `email/` if you turn on the inbox |
-| `.claude/skills/` | onboarding, business-audit, portfolio-builder, and email-skill-pack (inbox, outreach, inbound leads) from [sAI-skills](https://github.com/nhson-b/sAI-skills) (with the cold-email and prospecting guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) built in, MIT) |
+| `.claude/skills/` | onboarding, business-audit, and email-skill-pack (inbox, outreach, inbound leads) from [sAI-skills](https://github.com/nhson-b/sAI-skills) (with the cold-email and prospecting guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) built in, MIT) |
 
 ## Safety defaults
 - Sending is **on** by default, but nothing goes out until `leads/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.

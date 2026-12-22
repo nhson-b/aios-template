@@ -12,7 +12,6 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
   - Inbox: answers, forwards, books and files everyday email in the owner's own style, asks only when they chose
   - Inbound leads (`inbound/GUIDE.md`): leads from Gmail, website forms and WhatsApp, to a booked call or a payment link
 - `business-audit` — maps how the business runs, from getting customers to getting paid: every step marked AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Saves each audit in its own dated folder: `context/audit/<YYYY-MM-DD>/` (from [sAI-skills](https://github.com/nhson-b/sAI-skills))
-- `portfolio-builder` — one-page portfolio site from your context and business-audit map: what you sell and why to trust you up top, process tabs, your own system on AI (high level, no internal process), video testimonial reel, free repo, contact, light and dark. Saves `site/portfolio/` (from [sAI-skills](https://github.com/nhson-b/sAI-skills))
 
 The outreach part has the cold-email and prospecting guides built in (from marketingskills, MIT).
 
