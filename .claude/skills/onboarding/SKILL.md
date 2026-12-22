@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the email-leads-generation skill's setup (hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
+description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the email-skill-pack skill's setup (lead generation first: hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks; then the everyday inbox and inbound leads if wanted) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
 ---
 
 # Onboarding
@@ -31,13 +31,19 @@ Write: `context/priorities/Q<n>-<YYYY>.md` for the current quarter (dates in the
 Ask: how should Claude write and talk to you? Offer a default: "Casual but professional. Short sentences. No em dashes. Bullet points over paragraphs."
 Write: `{{VOICE}}` in `CLAUDE.md`.
 
-## 5. Lead generation (email-leads-generation skill)
-Run the `email-leads-generation` skill's setup (`.claude/skills/email-leads-generation/references/setup.md`).
+## 5. Lead generation (email-skill-pack, outreach part)
+Run the outreach setup (`.claude/skills/email-skill-pack/outreach/references/setup.md`).
 - It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, interested-lead replies, Google Calendar, and the schedule.
 - It ends with a required question: create the 4 scheduled tasks (lead finding, follow-ups, first emails, leads check)? Onboarding isn't finished until the owner answers it, and on a yes until all four exist.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
 
-## 6. Finish
+## 6. The rest of their email (optional)
+Ask once: "Do you also want me to run your everyday inbox, or answer leads from your website forms and WhatsApp?" Both, one or neither is fine.
+- Inbox: `.claude/skills/email-skill-pack/references/setup.md`. Skip its step 7, leads are already covered here.
+- Inbound leads: `.claude/skills/email-skill-pack/inbound/references/setup.md`. On the same mailbox as outreach: set `inbox_query: none` in `leads/profile.md`, so nobody gets two answers.
+- No: they can say "set up my inbox" or "handle inbound leads" any time.
+
+## 7. Finish
 - Confirm no `{{` is left (outside `.claude/skills/`).
 - Remove the "Not set up yet" line from `CLAUDE.md`.
 - Commit: "Onboarding: business context and outbound setup".
