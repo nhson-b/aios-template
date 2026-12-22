@@ -26,10 +26,13 @@ The `onboarding` skill walks through this, then hands over to the `email-leads-g
 - [ ] Install the Claude GitHub app on it so cloud sessions can read and push.
 - [ ] Create a cloud environment with web access (job sites and company websites need it) and add this repo to it.
 
-## 4. Scheduled tasks (email-leads-generation setup does this)
-- [ ] Setup asks "Do you want this to run on its own every day?" Yes creates the tasks: find leads daily (100 a day by default, sends nothing), follow-ups daily, then first emails daily at least 3 hours later on the warm-up ramp, in your prospects' morning.
-- [ ] Interested leads: daily, 1 hour after follow-ups (or every 1 to 2 hours). Connectors: the sending mailbox, the inquiry inbox if any, and Google Calendar.
-- [ ] On each outbound task: repo set, cloud environment set, only the sending Gmail connector added.
+## 4. Scheduled tasks (email-leads-generation setup asks, required)
+Setup asks: "Shall I create the 4 scheduled tasks that run this for you?" Times are in your prospects' zone:
+- [ ] Lead finding: daily 4:31. Finds 100 leads a day by default, sends nothing. No connectors.
+- [ ] Follow-ups: daily 7:31. Connector: the sending mailbox.
+- [ ] First emails: daily 10:31, on the warm-up ramp. Connector: the sending mailbox.
+- [ ] Leads check: every hour at :01. Answers replies and inquiries, books calls. Connectors: the sending mailbox, the inquiry inbox if any, and Google Calendar.
+- [ ] On each task: repo set, cloud environment set, no personal mailbox added.
 - [ ] Model: Sonnet is enough and uses less of your plan's limits.
-- [ ] Times written in `leads/sending.md` under Schedule.
-- [ ] Test: "Run now" on follow-ups first (safe while the pipeline is empty), then the lead task.
+- [ ] Prompts saved in `leads/scheduled-tasks.md`, times in `leads/sending.md` under Schedule.
+- [ ] Test: "Run now" on follow-ups first (safe while the table is empty), then lead finding.

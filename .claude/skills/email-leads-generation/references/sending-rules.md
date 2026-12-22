@@ -8,18 +8,19 @@ With `mailbox_type: domain`, `scripts/check_domain.py <domain>` must also pass (
 Otherwise: draft, don't send, and say what's missing.
 
 ## Ramp (warm-up)
-Today's cap comes from days since `warmup_start`:
+The ramp caps first emails: the new companies emailed per day. Follow-ups are outside it: each company gets at most `max_step` emails, and every follow-up goes out the day it's due. Today's cap comes from days since `warmup_start`:
 
-| Step | Days since `warmup_start` | Emails per day |
+| Step | Days since `warmup_start` | First emails per day |
 |---|---|---|
 | 1 | 0 to 13 | 2 |
 | 2 | 14 to 20 | 5 |
 | 3 | 21 and later | 10 |
 
-- Count today's sends: leads with `status` = `contacted` and `last_contacted` = today. Replies to interested leads (`interested-leads.md`) don't count: they aren't cold email.
-- Follow-ups go first. New emails fill what's left.
-- On the first day of a new step, check before sending: search the mailbox for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings. Bounces under 2% of the last 7 days' sends and no warning: move up. Otherwise stay on the previous cap, report it, recheck tomorrow.
-- 10 a day is the ceiling per mailbox. More volume means more mailboxes on a secondary domain, each with its own ramp.
+- Count today's first emails: outbound leads with `step` = `1` and `last_contacted` = today. Follow-ups and replies to interested leads (`interested-leads.md`) don't count.
+- `scripts/plan_today.py` does this count and picks the new leads for the free slots. Trust its numbers over a count by hand.
+- Follow-ups never use a slot. With `max_step: 2` a mailbox sends about twice the ramp in total (4, then 10, then 20 a day), so watch bounces and Gmail warnings when a step starts.
+- On the first day of a new step, check before sending: search the mailbox for bounces (`from:mailer-daemon newer_than:7d`) and Gmail warnings. No stop rule hit (below) and no warning: move up. Otherwise stay on the previous cap, report it, recheck tomorrow.
+- 10 first emails a day is the ceiling per mailbox. More volume means more mailboxes on a secondary domain, each with its own ramp.
 
 ## Every send
 - Only from `from_account`, through `gmail_connector`. Never any other connected mailbox.
@@ -42,7 +43,8 @@ Today's cap comes from days since `warmup_start`:
 - Not legal advice. When unsure about a country, leave it out of `send_countries`.
 
 ## Stop rules
-- Gmail error, or bounces above 2%: stop sending, set `status: off`, report.
+- Gmail error, a Gmail warning, or bounces above 2%: stop sending, set `status: off`, report.
+- Bounces are measured over the last 50 sends. At low volume one bounce already reads as more than 2%, so with fewer than 100 sends in total the limit is 2 bounces in the last 50. A single bounce: close that lead, report it, keep sending.
 - Opt-out requests are honored at once: `do_not_contact`, forever.
 
 ## Deliverability basics

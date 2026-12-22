@@ -45,7 +45,7 @@ Ask first: "Do you have your own domain to send from, or should we start with a 
 - Nothing sends until the domain check passes.
 
 Both:
-- New mailboxes warm up: 2 a day for two weeks, then 5, then 10 (`sending-rules.md`).
+- New mailboxes warm up: 2 first emails a day for two weeks, then 5, then 10; follow-ups come on top (`sending-rules.md`).
 - Ask: sending address, connector name, sender first name, postal address (or none yet), countries to email, warm-up start date (today if new).
 - Pick `send_countries` with `sending-rules.md` "Countries": with no postal address, leave out the US and Canada.
 - Fill `leads/sending.md`. `status` is `on` by default: sending starts as soon as every field is filled and the connector is there. Tell the user that, and that `status: off` pauses it.
@@ -57,30 +57,33 @@ Explain: when a lead says yes, the reply goes out from the same mailbox and thre
 - Does anyone email you first (contact form, inbox)? Which inbox, is it connected, and which emails count as inquiries: write a Gmail search in `inbox_query` (for example `subject:"New enquiry from website"`). None: write "none".
 - Google Calendar: connect the connector for the calendar calls go in. Which calendar, default call length (30 minutes), video link (Google Meet).
 
-## 8. Scheduled tasks (always ask)
-Ask: "Do you want this to run on its own every day?" Explain the four tasks:
+## 8. Scheduled tasks (required question)
+Every new user gets this question. Setup isn't finished until they have answered it, and a yes isn't done until all four tasks exist.
 
-| Task | When | What |
+Ask: "Shall I create the 4 scheduled tasks that run this for you?" Show this table with the times in their own zone, next to the prospects' zone:
+
+| Task | When (prospects' time) | What |
 |---|---|---|
-| Follow-ups | daily, early morning in the prospects' time zone | check replies (a yes turns `interested`), send due follow-ups |
-| Interested leads | daily, 1 hour after follow-ups (or every 1 to 2 hours in business hours) | reply to interested leads, nudges, book calls |
-| Find leads | daily, a few hours before first emails | find `leads_per_day` new leads (default 100), sends nothing |
-| First emails | daily, 3 hours after follow-ups | write and send first emails, capped by the Ramp |
+| `<Business> lead finding` | daily 4:31 | find `leads_per_day` new leads (default 100), sends nothing |
+| `<Business> follow-ups` | daily 7:31 | check replies, send every follow-up that's due |
+| `<Business> first emails` | daily 10:31 | write and send first emails, capped by the Ramp |
+| `<Business> leads check` | every hour at :01 | catch new replies and inquiries, answer them, nudge, book calls |
 
-- Follow-ups run first so they get the daily cap before new emails, and today's yes replies get answered the same day.
-- Finding and sending are separate tasks: finding works to its daily target, sending only to the warm-up Ramp.
-- Keep the tasks apart so they never run at the same time: they all write the table and push it.
-- Pick minutes off the hour (e.g. 7:31, 8:31, 10:31). Ask the user's and the prospects' time zones; show both.
+- These are the recommended times. Prospects in several countries: use the zone most of them are in. The user can move any time.
+- Keep the three daily tasks about 3 hours apart, in this order. Finding can take over an hour, and all four write the same table.
+- All four or none by default: without the leads check nobody answers a yes, and without lead finding the emails run dry. If they want fewer, say what stops working and create the ones they pick.
+- Finding and sending are separate tasks: finding works to its daily target, first emails to the warm-up Ramp. Follow-ups have no daily cap.
 
 If yes:
 1. The project must be a private git repo on GitHub (it holds leads), with this skill committed at `.claude/skills/email-leads-generation/`. Each run clones it, works, then commits `leads/` and pushes. Check both first.
-2. Create the tasks with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in. Only a tool whose tasks survive the session counts.
-3. Connectors per task: none for find leads; the sending mailbox for the other three, plus Google Calendar and the inquiry inbox (if any) for the interested-leads task. No personal mailboxes.
-4. Connectors usually can't be attached by Claude: tell the user to open each task and add them, plus the repo and the cloud environment.
-5. No suitable scheduling tool here: give the user the filled prompts and times to paste into their scheduler (for example claude.ai, Scheduled), and save them to `leads/schedule-prompts.md`.
-6. Write the schedule into `leads/sending.md` under "Schedule".
+2. Create all four with the scheduling tool this environment offers (a scheduled-task or trigger tool, or the `/schedule` command), using the prompts in `scheduling.md`, filled in. Each run is a fresh session on the repo's main branch. Only a tool whose tasks survive the session counts.
+3. Connectors per task: none for lead finding; the sending mailbox for the other three, plus Google Calendar and the inquiry inbox (if any) for the leads check. No personal mailboxes.
+4. If connectors, the repo or the cloud environment can't be attached from here, tell the user to open each task and add them, one line per task.
+5. No suitable scheduling tool here: give the user the four filled prompts and times to paste into their scheduler (for example claude.ai, Scheduled).
+6. Save the exact prompts to `leads/scheduled-tasks.md` and the table to `leads/sending.md` under "Schedule". Update both whenever a task changes.
+7. Check: list the tasks and confirm there are four, each switched on, with the right time and connectors. Say which one runs next and when.
 
-If no: write "Schedule: run by hand". They can say "schedule lead generation" later.
+If no: write "Schedule: run by hand (asked <date>)" under "Schedule". They can say "schedule lead generation" later.
 
 ## 9. Wrap up
 Show the filled files for a quick check. List what's still missing (connectors, empty fields: sending waits for them) and the next run time.

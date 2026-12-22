@@ -12,6 +12,7 @@ postal_address:
 send_countries: {{countries}}
 opt_out_line: Not relevant? Reply "unsubscribe" and I won't email again.
 warmup_start: {{YYYY-MM-DD, the first send day}}
+max_step: 2
 
 ## Schedule
-{{filled in by setup: task names and times, or "run by hand"}}
+{{filled in by setup step 8: the 4 tasks with their times, or "run by hand (asked <date>)"}}
