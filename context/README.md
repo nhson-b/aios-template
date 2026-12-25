@@ -8,4 +8,4 @@ Business knowledge Claude reads before working. Keep each file short and current
 - `icp/` — who we target
 - `priorities/` — one file per quarter (`Q1-2027.md`, ...); the current quarter's file is the active one
 
-Hot signals and sending settings for outbound live in `leads/profile.md` and `leads/sending.md` (the `email-skill-pack` skill, outreach part).
+Hot signals and sending settings for outbound live in `data/leads/profile.md` and `data/leads/sending.md` (the `email-skill-pack` skill, outreach part).

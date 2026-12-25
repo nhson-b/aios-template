@@ -15,14 +15,14 @@ Everything is built. What's missing is you: the interview, your accounts, and yo
 |---|---|
 | `CLAUDE.md` | How Claude works with you. Voice, rules, map of the repo |
 | `context/` | Business, offer, ideal client, quarterly priorities |
-| `leads/` | Created at setup: profile (signals, voice, replies, calls), sending settings, `leads.csv` (one table, signal to booked call), campaigns, reply drafts |
+| `data/leads/` | Created at setup: profile (signals, voice, replies, calls), sending settings, `leads.csv` (one table, signal to booked call), campaigns, reply drafts |
 | `inbound/` | Only if you turn on inbound leads: profile, switch, one leads table |
 | `data/` | Call notes and other raw sources, plus `email/` if you turn on the inbox |
 | `.claude/skills/` | onboarding, business-audit, and email-skill-pack (inbox, outreach, inbound leads) from [sAI-skills](https://github.com/nhson-b/sAI-skills) (with the cold-email and prospecting guides from [marketingskills](https://github.com/coreyhaines31/marketingskills) built in, MIT) |
 
 ## Safety defaults
-- Sending is **on** by default, but nothing goes out until `leads/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.
+- Sending is **on** by default, but nothing goes out until `data/leads/sending.md` is filled in and the mailbox is connected. `status: off` pauses it.
 - Send from a dedicated mailbox, never your personal one. It warms up at 2 a day, then 5, then 10.
-- Replies to interested leads and call bookings go out on their own (`reply_mode: send` in `leads/profile.md`). Pricing, complaints and anything unusual stay drafts. Set `reply_mode: draft` to check every reply first.
+- Replies to interested leads and call bookings go out on their own (`reply_mode: send` in `data/leads/profile.md`). Objections, referrals, "not now" and price questions are drafts until you set `other_replies: send`. Complaints and anything unusual always stay drafts. Set `reply_mode: draft` to check every reply first.
 - The inbox part is new and not yet tested on a live inbox. It answers on its own once you set it up; say "drafts only" to check replies first. It never pays, signs, or shares passwords or bank details.
 - No secrets in the repo. `.env` files are git-ignored.

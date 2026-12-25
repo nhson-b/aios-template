@@ -40,11 +40,11 @@ Run the outreach setup (`.claude/skills/email-skill-pack/outreach/references/set
 ## 6. The rest of their email (optional)
 Ask once: "Do you also want me to run your everyday inbox, or answer leads from your website forms and WhatsApp?" Both, one or neither is fine.
 - Inbox: `.claude/skills/email-skill-pack/references/setup.md`. Skip its step 7, leads are already covered here.
-- Inbound leads: `.claude/skills/email-skill-pack/inbound/references/setup.md`. On the same mailbox as outreach: set `inbox_query: none` in `leads/profile.md`, so nobody gets two answers.
+- Inbound leads: `.claude/skills/email-skill-pack/inbound/references/setup.md`. On the same mailbox as outreach: set `inbox_query: none` in `data/leads/profile.md`, so nobody gets two answers.
 - No: they can say "set up my inbox" or "handle inbound leads" any time.
 
 ## 7. Finish
 - Confirm no `{{` is left (outside `.claude/skills/`).
 - Remove the "Not set up yet" line from `CLAUDE.md`.
 - Commit: "Onboarding: business context and outbound setup".
-- Report: what's set, what's still waiting on the owner (from SETUP.md), and the first scheduled run time (from `leads/sending.md`).
+- Report: what's set, what's still waiting on the owner (from SETUP.md), and the first scheduled run time (from `data/leads/sending.md`).

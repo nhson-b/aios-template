@@ -18,24 +18,24 @@ The outreach part has the cold-email and prospecting guides built in (from marke
 ## Where things live
 
 - `context/` — the business, the offer, the ideal client, and the priorities
-- `leads/` — lead generation, created by the outreach setup: `profile.md` (signals, voice, replies, calls), `sending.md` (switch, mailbox, warm-up, schedule), `leads.csv` (one table), `campaigns/`, `drafts/`
+- `data/leads/` — lead generation, created by the outreach setup: `profile.md` (signals, voice, replies, calls), `sending.md` (switch, mailbox, warm-up, schedule), `leads.csv` (one table), `campaigns/`, `drafts/`
 - `inbound/` — only if inbound leads are on: `profile.md`, `switch.md`, `leads.csv`
 - `data/` — raw sources of truth: `calls/`, and `email/` if the inbox is on (style, when to ask, people, log)
 
-## Web: Obscura is the official web search
+## Web: any tool, Obscura when blocked
 
-- Obscura (https://github.com/h4ckf0r0day/obscura, default build, never stealth) is the web search and page reader for every task, not just lead generation: research, audits, call prep, skill builds, site work.
-- Search: `python .claude/skills/email-skill-pack/outreach/scripts/web_search.py "query one" "query two" --max 10` (Brave, then Bing; one JSON line per query).
-- Open a page: `OB=$(python .claude/skills/email-skill-pack/outreach/scripts/web_search.py --print-obscura)`, then `$OB fetch <url> --wait-until networkidle0 --timeout 40 --dump text` (or `--dump links`). Runs the page's JavaScript, so it sees what a plain fetch misses.
-- The built-in WebSearch and WebFetch are fallbacks only: use them when Obscura fails (exit 3 or 4, or a page won't load), and say so.
-- A bot check means move on: never a stealth build, `--stealth` or a proxy to get past one.
+- Use whichever web tool fits the job: built-in search and fetch, Obscura, a public API.
+- Blocked, a captcha, an empty page or thin results: switch to Obscura right away (https://github.com/h4ckf0r0day/obscura, default build). It runs the page's JavaScript, so it sees what a plain fetch misses.
+- Obscura search: `python .claude/skills/email-skill-pack/outreach/scripts/web_search.py "query one" "query two" --max 10` (Brave, then Bing; one JSON line per query).
+- Obscura page: `OB=$(python .claude/skills/email-skill-pack/outreach/scripts/web_search.py --print-obscura)`, then `$OB fetch <url> --wait-until networkidle0 --timeout 40 --dump text` (or `--dump links`).
+- Obscura is blocked too: use another source. Never solve a captcha, and never use `--stealth` or a proxy to get past one.
 - LinkedIn: allowed and first for hiring signals, through its public, logged-out job search with Obscura (`.claude/skills/email-skill-pack/outreach/scripts/linkedin_jobs.py`, capped). Never log in or use an account; a sign-in wall means skip it for the run.
 
 ## Voice
 
 {{VOICE}}
 
-Don't fake my voice on external content (LinkedIn, email to clients) without showing me a draft first. Exception: cold emails, follow-ups, replies to interested leads and call bookings from the outreach part send on autopilot, gated by `leads/sending.md` and `reply_mode` in `leads/profile.md`. So do inbox replies (`data/email/profile.md`) and inbound replies (`inbound/switch.md`), once the owner has set those up.
+Don't fake my voice on external content (LinkedIn, email to clients) without showing me a draft first. Exception: cold emails, follow-ups, replies to interested leads and call bookings from the outreach part send on autopilot, gated by `data/leads/sending.md` and `reply_mode` in `data/leads/profile.md`. So do inbox replies (`data/email/profile.md`) and inbound replies (`inbound/switch.md`), once the owner has set those up.
 
 ## How you work with me
 
