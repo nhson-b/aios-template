@@ -26,8 +26,8 @@ The `onboarding` skill walks through this, then hands over to the `email-skill-p
 - [ ] Install the Claude GitHub app on it so cloud sessions can read and push.
 - [ ] Create a cloud environment with web access (job sites and company websites need it) and add this repo to it.
 
-## 4. Scheduled tasks (outreach setup asks, required)
-Setup asks: "Shall I create the 4 scheduled tasks that run this for you?" That is all of them, the everyday inbox included. Times are in your prospects' zone:
+## 4. Scheduled tasks (Claude creates these)
+Setup creates 4 tasks itself, unless you say "no schedule". That is all of them, the everyday inbox included. Times are in your prospects' zone:
 - [ ] Lead finding: daily 4:31. Finds 100 leads a day by default, sends nothing. No connectors.
 - [ ] Follow-ups: daily 7:31. Connector: the sending mailbox.
 - [ ] First emails: daily 10:31, on the warm-up ramp. Connector: the sending mailbox.
@@ -38,5 +38,5 @@ Setup asks: "Shall I create the 4 scheduled tasks that run this for you?" That i
 - [ ] Test: "Run now" on follow-ups first (safe while the table is empty), then lead finding.
 
 ## 5. Everyday inbox and inbound leads (optional)
-- [ ] Inbox: connect the Gmail you really use, answer 3 questions, and it creates its own hourly task at :31.
-- [ ] Inbound leads: connect the inbox, forms or WhatsApp. It asks about its own hourly task at :07.
+- [ ] Inbox: connect the Gmail you really use, answer 3 questions, and the hourly email task from step 4 runs it too. No extra task.
+- [ ] Inbound leads: connect the inbox, forms or WhatsApp. Setup creates its own hourly task at :07.
