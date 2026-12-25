@@ -34,7 +34,7 @@ Write: `{{VOICE}}` in `CLAUDE.md`.
 ## 5. Lead generation (email-skill-pack, outreach part)
 Run the outreach setup (`.claude/skills/email-skill-pack/outreach/references/setup.md`).
 - It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, interested-lead replies, Google Calendar, and the schedule.
-- It ends with a required question: create the 4 scheduled tasks (lead finding, follow-ups, first emails, leads check)? Onboarding isn't finished until the owner answers it, and on a yes until all four exist.
+- It ends with a required question: create the 4 scheduled tasks (lead finding, follow-ups, first emails, and one hourly email task)? Onboarding isn't finished until the owner answers it, and on a yes until all four exist.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
 
 ## 6. The rest of their email (optional)

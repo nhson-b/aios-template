@@ -31,7 +31,7 @@ Setup asks: "Shall I create the 4 scheduled tasks that run this for you?" Times 
 - [ ] Lead finding: daily 4:31. Finds 100 leads a day by default, sends nothing. No connectors.
 - [ ] Follow-ups: daily 7:31. Connector: the sending mailbox.
 - [ ] First emails: daily 10:31, on the warm-up ramp. Connector: the sending mailbox.
-- [ ] Leads check: every hour at :01. Answers replies and inquiries, books calls. Connectors: the sending mailbox, the inquiry inbox if any, and Google Calendar.
+- [ ] Email: every hour at :01. Check, sort, act (reply, nudge, book calls), report. Runs the everyday inbox too when that part is on. Connectors: the sending mailbox, the inquiry inbox if any, Google Calendar, and Slack if you want the report there.
 - [ ] On each task: repo set, cloud environment set, no personal mailbox added.
 - [ ] Model: Sonnet is enough and uses less of your plan's limits.
 - [ ] Prompts saved in `leads/scheduled-tasks.md`, times in `leads/sending.md` under Schedule.
