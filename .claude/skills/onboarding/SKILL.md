@@ -9,7 +9,10 @@ Goal: replace every `{{...}}` placeholder with the owner's real answers, then ge
 Find what's left with: `grep -rn "{{" --include=*.md . | grep -v .claude/skills/`
 
 ## Rules
-- Ask in small batches (3 to 5 questions), plain words, one topic at a time. Offer examples so answers are quick.
+- **Two messages from the owner, no more.**
+  1. First message: their website, their first name, this quarter's one goal, and the first message from `.claude/skills/email-skill-pack/README.md` (step 2). Tell them their answers are the OK to create the scheduled tasks.
+  2. Read the website and the connected tools, and fill in sections 1 to 6 yourself. Then one list to approve, marked "found" or "my suggestion", with only the questions you couldn't answer. "Say ok, or tell me what to change."
+- The "Ask" lines below are what each file needs, not questions to send one by one.
 - Write each file as soon as its answers are in. Keep files short: bullets, no fluff.
 - Never invent facts, results, clients or numbers. "None yet" and "not sure" are fine answers; write them down as such.
 - Don't ask about the owner personally beyond what the business files need (their first name for the email signature).
@@ -32,13 +35,13 @@ Ask: how should Claude write and talk to you? Offer a default: "Casual but profe
 Write: `{{VOICE}}` in `CLAUDE.md`.
 
 ## 5. Lead generation (email-skill-pack, outreach part)
-Run the outreach setup (`.claude/skills/email-skill-pack/outreach/references/setup.md`).
+Follow `.claude/skills/email-skill-pack/README.md`, "Setup steps for Claude", from step 3. Its details are in `outreach/references/setup.md`.
 - It reads `context/` and `CLAUDE.md` first, so don't re-ask business, offer, ideal client or voice. It asks only for hot signals, the sending mailbox, interested-lead replies, and Google Calendar.
 - It ends by creating the 4 scheduled tasks itself (lead finding, follow-ups, first emails, and one hourly email task). Tell the owner so before the questions; "no schedule" skips it. Onboarding isn't finished until all four exist, or they said no.
 - Walk through `SETUP.md` alongside it, ticking items as they're confirmed. The owner does the clicks; you give exact steps.
 
 ## 6. The rest of their email (optional)
-Ask once: "Do you also want me to run your everyday inbox, or answer leads from your website forms and WhatsApp?" Both, one or neither is fine.
+They chose this in the first message. Do only the parts they picked.
 - Inbox: `.claude/skills/email-skill-pack/references/setup.md`. Skip its step 7, leads are already covered here.
 - Inbound leads: `.claude/skills/email-skill-pack/inbound/references/setup.md`. On the same mailbox as outreach: set `inbox_query: none` in `data/leads/profile.md`, so nobody gets two answers.
 - No: they can say "set up my inbox" or "handle inbound leads" any time.
