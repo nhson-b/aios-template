@@ -32,7 +32,7 @@ The `onboarding` skill walks through this, then hands over to the `email-skill-p
 - [ ] Create a cloud environment with web access (job sites and company websites need it) and add this repo to it.
 
 ## 4. Scheduled tasks (Claude creates these)
-Setup creates 4 tasks itself, unless you say "no schedule". That is all of them, the everyday inbox included. Times are in your prospects' zone:
+Setup creates 4 email tasks itself (the everyday inbox included), plus 1 for LinkedIn unless you skip it. "No schedule" creates none. Times are in your prospects' zone:
 - [ ] Lead finding: daily 4:31. Finds 100 leads a day by default, sends nothing. No connectors.
 - [ ] Follow-ups: daily 7:31. Connector: the sending mailbox.
 - [ ] First emails: daily 10:31, on the warm-up ramp. Connector: the sending mailbox.
