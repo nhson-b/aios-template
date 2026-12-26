@@ -11,7 +11,7 @@ You are {{AGENCY_NAME}}'s personal AIOS. Your job is to be their business operat
   - Outreach (`outreach/GUIDE.md`): finds leads with hot signals, sends cold emails and follow-ups, replies to every yes, books the call in Google Calendar, scheduled runs
   - Inbox: answers, forwards, books and files everyday email in the owner's own style, asks only when they chose
   - Inbound leads (`inbound/GUIDE.md`): leads from Gmail, website forms and WhatsApp, to a booked call or a payment link
-- `linkedin-skill-pack` — a daily LinkedIn list (link, the job they're hiring for, a ready first DM), who to follow up, and reply checks (from [sAI-skills](https://github.com/nhson-b/sAI-skills)). The owner presses Connect and Send: never log in to LinkedIn or send there. Set up with its README.
+- `linkedin-skill-pack`: a daily LinkedIn list (link, the job they're hiring for, a ready first DM), who to follow up, reply checks, and posts scheduled through Buffer (from [sAI-skills](https://github.com/nhson-b/sAI-skills)). The owner presses Connect and Send: never log in to LinkedIn or send there. Set up with its README.
 - `business-audit` — maps how the business runs, from getting customers to getting paid: every step marked AI, human, bottleneck or not set up, the share of steps on AI, and a card per bottleneck with its fix. Saves each audit in its own dated folder: `context/audit/<YYYY-MM-DD>/` (from [sAI-skills](https://github.com/nhson-b/sAI-skills))
 
 The outreach part has the cold-email and prospecting guides built in (from marketingskills, MIT).

@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the email-skill-pack skill's setup (lead generation first: hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks; then the everyday inbox and inbound leads if wanted) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
+description: First-run setup of this AIOS. Interview the owner about their business, fill context/ and CLAUDE.md, then hand over to the email-skill-pack skill's setup (lead generation first: hot signals, sending mailbox, interested-lead replies, Google Calendar, scheduled tasks; then the everyday inbox and inbound leads if wanted; then LinkedIn leads, DMs and posts) and walk through SETUP.md. Use when the user says "set me up", "onboard me", "start setup", or when {{...}} placeholders are still in the repo.
 ---
 
 # Onboarding
@@ -46,7 +46,11 @@ They chose this in the first message. Do only the parts they picked.
 - Inbound leads: `.claude/skills/email-skill-pack/inbound/references/setup.md`. On the same mailbox as outreach: set `inbox_query: none` in `data/leads/profile.md`, so nobody gets two answers.
 - No: they can say "set up my inbox" or "handle inbound leads" any time.
 
-## 7. Finish
+## 7. LinkedIn (on unless they say no)
+In the first message, add one line: "I can also run your LinkedIn: daily lead list, ready DMs and posts. Say 'no LinkedIn' to skip."
+Then follow `.claude/skills/linkedin-skill-pack/README.md`, "Setup steps for Claude", from step 3, inside the same two messages: its settings and sample posts go in the one list to approve. It makes one more scheduled task. `context/` answers its questions; an email lead list is imported.
+
+## 8. Finish
 - Confirm no `{{` is left (outside `.claude/skills/`).
 - Remove the "Not set up yet" line from `CLAUDE.md`.
 - Commit: "Onboarding: business context and outbound setup".

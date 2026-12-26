@@ -21,6 +21,11 @@ The `onboarding` skill walks through this, then hands over to the `email-skill-p
   No address? Outreach setup limits `send_countries` to markets that don't need one (not legal advice).
 - [ ] `data/leads/sending.md` filled in by outreach setup. It warms up at 2 a day, then 5, then 10. `status` is on by default: sending starts once every field is filled.
 
+## LinkedIn (optional, you connect)
+- [ ] Slack, for the daily lists.
+- [ ] The Gmail that gets LinkedIn's notification emails.
+- [ ] Buffer with your LinkedIn profile, so posts publish themselves.
+
 ## 3. Repo and cloud (you do this)
 - [ ] Push this repo to a private GitHub repo (it will hold leads).
 - [ ] Install the Claude GitHub app on it so cloud sessions can read and push.
