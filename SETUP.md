@@ -21,18 +21,13 @@ The `onboarding` skill walks through this, then hands over to the `email-skill-p
   No address? Outreach setup limits `send_countries` to markets that don't need one (not legal advice).
 - [ ] `data/leads/sending.md` filled in by outreach setup. It warms up at 2 a day, then 5, then 10. `status` is on by default: sending starts once every field is filled.
 
-## LinkedIn (optional, you connect)
-- [ ] Slack, for the daily lists.
-- [ ] The Gmail that gets LinkedIn's notification emails.
-- [ ] Buffer with your LinkedIn profile, so posts publish themselves.
-
 ## 3. Repo and cloud (you do this)
 - [ ] Push this repo to a private GitHub repo (it will hold leads).
 - [ ] Install the Claude GitHub app on it so cloud sessions can read and push.
 - [ ] Create a cloud environment with web access (job sites and company websites need it) and add this repo to it.
 
 ## 4. Scheduled tasks (Claude creates these)
-Setup creates 4 email tasks itself (the everyday inbox included), plus 1 for LinkedIn unless you skip it. "No schedule" creates none. Times are in your prospects' zone:
+Setup creates 4 tasks itself, unless you say "no schedule". That is all of them, the everyday inbox included. Times are in your prospects' zone:
 - [ ] Lead finding: daily 4:31. Finds 100 leads a day by default, sends nothing. No connectors.
 - [ ] Follow-ups: daily 7:31. Connector: the sending mailbox.
 - [ ] First emails: daily 10:31, on the warm-up ramp. Connector: the sending mailbox.
