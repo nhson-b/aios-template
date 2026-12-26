@@ -13,4 +13,3 @@
 ## Decision maker
 {{e.g. founder, CEO, managing director}}
 
-Hot signals (what makes a lead worth contacting now) live in `data/leads/profile.md`, set up by the `email-skill-pack` skill (outreach part).
